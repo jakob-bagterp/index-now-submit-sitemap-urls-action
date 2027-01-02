@@ -118,8 +118,16 @@ If the source is *GitHub Actions*, the built-in workflow doesn't run. Instead, u
 on:
   workflow_run:
     workflows: ["My Deployment Workflow"]
+    branches: [master]
     types: [completed]
 ```
 
 !!! info
-    The [`workflow_run`](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#workflow_run) event is used to trigger the workflow after the GitHub Pages build and deployment is completed. This ensures that the sitemap is submitted only after the latest changes are live.
+    The [`workflow_run`](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#workflow_run) event is used to trigger the workflow after the GitHub Pages build and deployment is completed. Note that it also runs if the deployment failed. To only submit the sitemap when the latest changes are live, add a condition to the job:
+
+    ```yaml linenums="8" title=".github/workflows/submit_sitemap_to_index_now.yml" hl_lines="3"
+    jobs:
+      submit-sitemap:
+        if: ${{ github.event.workflow_run.conclusion == 'success' }}
+        runs-on: ubuntu-latest
+    ```

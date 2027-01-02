@@ -70,7 +70,7 @@ on:
     types: [completed]
 ```
 
-There are many more [workflow trigger variations](user-guide/workflow-triggers.md) to cover your needs.
+If you deploy your website with your own workflow in GitHub Actions, use the name of that workflow instead. Find this example and many more [workflow trigger variations](user-guide/workflow-triggers.md) to cover your needs.
 
 ## Next Steps
 Ready to try? [Let's get started](user-guide/getting-started.md).
