@@ -51,9 +51,9 @@ jobs:
       # Zensical doesn't add <lastmod> to the sitemap, so the template in docs/assets/overrides/sitemap.xml reads it from the front matter:
       - name: Add last modified dates to pages for sitemap
         run: |
-          git ls-files 'docs/*.md' | while read -r file; do
-            lastmod=$(git log -1 --first-parent --format=%cs -- "$file")
-            perl -i -pe '$_ .= "lastmod: '"$lastmod"'\n" if $. == 1 && /^---$/' "$file"
+          git ls-files -z 'docs/*.md' | while IFS= read -r -d '' file; do
+            lastmod=$(TZ=UTC git log -1 --first-parent --date=short-local --format=%cd -- "$file")
+            perl -i -pe '$_ .= "lastmod: '"$lastmod"'\n" if $. == 1 && /^---\r?$/' "$file"
           done
 
       - name: Build documentation website with Zensical
