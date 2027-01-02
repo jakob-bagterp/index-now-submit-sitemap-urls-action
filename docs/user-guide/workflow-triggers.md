@@ -101,13 +101,23 @@ There are several ways to trigger workflows in GitHub Actions. The most common o
 ### GitHub Pages
 For users of [GitHub Pages](https://pages.github.com), esepecally if you're using [MkDocs](https://www.mkdocs.org) or another tool to build your site with GitHub Pages, you can use this workflow to automatically submit the sitemap to IndexNow.
 
-All you need to do is adjust the `on` condition and adapt the example below to your needs:
+All you need to do is adjust the `on` condition and adapt one of the examples below to your needs. Which one to use depends on the source in the settings of your repository under *Pages*.
 
+If the source is *Deploy from a branch*, e.g. `gh-pages`, use the built-in workflow from GitHub:
 
 ```yaml linenums="3" title=".github/workflows/submit_sitemap_to_index_now.yml"
 on:
   workflow_run:
     workflows: [pages-build-deployment]
+    types: [completed]
+```
+
+If the source is *GitHub Actions*, the built-in workflow doesn't run. Instead, use the name of your own workflow that deploys the site:
+
+```yaml linenums="3" title=".github/workflows/submit_sitemap_to_index_now.yml"
+on:
+  workflow_run:
+    workflows: ["My Deployment Workflow"]
     types: [completed]
 ```
 
