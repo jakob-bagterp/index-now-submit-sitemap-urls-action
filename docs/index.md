@@ -61,7 +61,7 @@ jobs:
 Learn more in the [user guide](user-guide/getting-started.md) and find [more parameters](user-guide/parameters.md) to customise the workflow.
 
 ## Workflow Triggers
-If you're using [GitHub Pages](https://pages.github.com) to deploy your website, you can also use this action to automatically submit the URLs of your sitemap to IndexNow. Simply adjust the `on` trigger so that it runs after your website has been successfully deployed:
+If you're using [GitHub Pages](https://pages.github.com) to deploy your website, you can also use this action to automatically submit the URLs of your sitemap to IndexNow. Simply adjust the `on` trigger so that it runs after your website has been deployed:
 
 ```yaml linenums="3" title=".github/workflows/submit_sitemap_to_index_now.yml"
 on:
@@ -70,7 +70,7 @@ on:
     types: [completed]
 ```
 
-There are many more [workflow trigger variations](user-guide/workflow-triggers.md) to cover your needs.
+If you deploy your website with your own workflow in GitHub Actions, use the name of that workflow instead. Find this example and many more [workflow trigger variations](user-guide/workflow-triggers.md) to cover your needs.
 
 ## Next Steps
 Ready to try? [Let's get started](user-guide/getting-started.md).

@@ -78,8 +78,8 @@ markdown_extensions:
   - footnotes
   - tables
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
 
 extra:
   social:
@@ -103,6 +103,9 @@ extra:
       find what they're searching for. With your consent, you're helping us to
       make our documentation better.
 
+extra_javascript:
+  - assets/javascripts/search-analytics.js
+
 plugins:
   - search:
       lang: en
@@ -117,5 +120,6 @@ plugins:
 exclude_docs: |
   /requirements.txt
   /README.md
+  /assets/overrides/
 
 dev_addr: 127.0.0.1:8006
